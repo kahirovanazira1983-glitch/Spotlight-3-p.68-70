@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 4: The Toy Soldier (pp. 68–70) — 10 Игр (300+ Звёзд)</title>
+<style>
+  :root {
+    --bg-grad: linear-gradient(135deg, #FF595E 0%, #FFCA3A 35%, #8AC926 70%, #1982C4 100%);
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --primary: #FF595E;
+    --secondary: #1982C4;
+    --accent: #FFCA3A;
+    --success: #8AC926;
+    --purple: #6A4C93;
+    --text: #2B2D42;
+    --shadow: 0 10px 25px rgba(0,0,0,0.18);
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 14px 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo {
+    font-size: 1.35rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #FF595E, #F77F00, #8AC926, #1982C4, #6A4C93);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.4px;
+  }
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: #FFF3CD;
+    border: 2px solid #FFCA3A;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    color: white;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn-music { background: var(--purple); }
+  .btn-story { background: #E63946; }
+  .btn-cheat { background: var(--secondary); }
+  .btn-gift { background: #F77F00; }
+  .btn-tea { background: #2EC4B6; }
+  .btn-cert { background: var(--success); color: #1b2e00; }
+  .btn-home { background: #495057; }
+
+  .container {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+  .hero-banner {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    border-left: 10px solid #FF595E;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .hero-banner h1 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    color: #1D3557;
+  }
+  .hero-banner p {
+    margin: 0;
+    color: #495057;
+    font-size: 0.98rem;
+  }
+
+  .grid-games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .game-card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-top: 8px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+  }
+  .game-card:hover { transform: translateY(-4px); }
+  .game-card h3 { margin: 8px 0 6px; font-size: 1.18rem; color: #1D3557; }
+  .game-card p { margin: 0 0 14px; color: #555; font-size: 0.92rem; line-height: 1.4; }
+  .game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .tag-num {
+    background: #EDF2F4;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: var(--text);
+  }
+  .tag-stars {
+    color: #D97706;
+    background: #FEF3C7;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .panel {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .question-box {
+    background: #F1FAEE;
+    border: 3px dashed #52B788;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+    margin: 18px 0;
+  }
+  .big-prompt {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 10px 0;
+    color: #1D3557;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .opt-btn {
+    background: white;
+    border: 3px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .opt-btn:hover { border-color: var(--secondary); background: #EFF6FF; }
+  .opt-btn.correct { background: #8AC926 !important; color: white !important; border-color: #6A994E !important; }
+  .opt-btn.wrong { background: #FF595E !important; color: white !important; border-color: #D90429 !important; }
+
+  .word-bank, .answer-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #F8F9FA;
+    border: 2px solid #DEE2E6;
+    margin: 12px 0;
+  }
+  .tile {
+    background: #FFCA3A;
+    color: #2B2D42;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #D97706;
+    user-select: none;
+    font-size: 1.08rem;
+  }
+  .tile.used { opacity: 0.35; pointer-events: none; }
+
+  /* Wind rescue meter */
+  .wind-bar-wrap {
+    width: 100%;
+    max-width: 480px;
+    height: 28px;
+    background: #DEE2E6;
+    border-radius: 14px;
+    margin: 16px auto;
+    overflow: hidden;
+    border: 3px solid #2B2D42;
+  }
+  .wind-bar-fill {
+    height: 100%;
+    width: 45%;
+    background: linear-gradient(90deg, #FF595E, #FFCA3A, #8AC926);
+    transition: width 0.12s;
+  }
+
+  /* Tea Card Form */
+  .tea-card-box {
+    background: linear-gradient(135deg, #A8EDEA 0%, #FED6E3 100%);
+    border: 4px solid #1982C4;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 520px;
+    margin: 16px auto;
+    text-align: left;
+    font-size: 1.25rem;
+    line-height: 2;
+    font-weight: 700;
+    color: #1D3557;
+  }
+  .tea-input {
+    border: none;
+    border-bottom: 3px dashed #FF595E;
+    background: rgba(255,255,255,0.65);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #2B2D42;
+    width: 190px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 24px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .close-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #FF595E;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .story-verse {
+    background: #FFFDF7;
+    border: 2px solid #FFCA3A;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .story-verse { grid-template-columns: 1fr; }
+  }
+
+  table.cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  table.cheat-table th, table.cheat-table td {
+    border: 1px solid #DEE2E6;
+    padding: 9px 10px;
+    text-align: left;
+  }
+  table.cheat-table th { background: #1982C4; color: white; }
+  table.cheat-table tr:nth-child(even) { background: #F8F9FA; }
+
+  /* Tea Party Decorator (Bonus feature) */
+  .tea-table-canvas {
+    background: radial-gradient(circle, #FFEAA7 0%, #FAB1A0 100%);
+    border: 6px solid #D63031;
+    border-radius: 24px;
+    min-height: 200px;
+    padding: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .tea-token {
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 2.3rem;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: transform 0.15s;
+  }
+  .tea-token:hover { transform: scale(1.12); }
+
+  /* Certificate */
+  .cert-frame {
+    border: 12px double #FFCA3A;
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    background: radial-gradient(circle, #FFFDF5 0%, #FFF3CD 100%);
+  }
+  .cert-title {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #D97706;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .cert-name-input {
+    font-size: 1.45rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px dashed #1982C4;
+    background: transparent;
+    padding: 6px 12px;
+    margin: 12px 0;
+    color: #1D3557;
+    width: 80%;
+    max-width: 400px;
+  }
+
+  .gift-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .gift-item {
+    border: 2px solid #DEE2E6;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    background: #F8F9FA;
+  }
+  .gift-item.unlocked {
+    border-color: #8AC926;
+    background: #F1FAEE;
+  }
+  .gift-emoji { font-size: 2.5rem; }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea { position: fixed; left: 0; top: 0; width: 100%; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💂‍♂️ THE TOY SOLDIER • Spotlight 4 (pp. 68–70)</div>
+  <div class="hud">
+    <div class="badge" id="starCounter">⭐ 0 / 350 Звёзд</div>
+    <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+    <button class="btn btn-story" onclick="openModal('storyModal')">📜 Сказка + Озвучка</button>
+    <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка (РУС)</button>
+    <button class="btn btn-gift" onclick="openModal('giftModal')">🎁 Подарки</button>
+    <button class="btn btn-tea" onclick="openModal('teaModal')">🫖 Чаепитие</button>
+    <button class="btn btn-cert" onclick="openModal('certModal')">🏆 Сертификат</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero-banner">
+    <div>
+      <h1>💂‍♂️ Приключения Оловянного Солдатика Сэма (Module 4, стр. 68–70)</h1>
+      <p>Пройди все <strong>10 интерактивных игр</strong> по сказке и упражнениям со страницы 70, набери <strong>300+ звёзд</strong>, спаси Сэма от ветра и открой все сокровища!</p>
+    </div>
+    <button class="btn btn-gift" onclick="claimDailyBonus()" id="bonusBtn">✨ Бонус +20 ⭐</button>
+  </div>
+
+  <!-- Main Menu: 10 Games -->
+  <div id="menuView">
+    <div class="grid-games" id="gamesGrid"></div>
+  </div>
+
+  <!-- Active Game View -->
+  <div id="gameView" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <button class="btn btn-home" onclick="backToMenu()">⬅ К списку 10 игр</button>
+      <div class="badge" id="gameProgressBadge">Задание 1 / 4</div>
+      <div class="badge" id="gameScoreBadge">+0 ⭐</div>
+    </div>
+    <h2 id="activeGameTitle" style="margin-top:16px; color:#1D3557;"></h2>
+    <p id="activeGameDesc" style="color:#555;"></p>
+    <div id="gameStage"></div>
+  </div>
+</div>
+
+<!-- Story Modal (Pages 68-69 with Audio) -->
+<div class="modal-backdrop" id="storyModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('storyModal')">✕</button>
+    <h2>📜 Сказка «The Toy Soldier» (Spotlight 4, стр. 68–69)</h2>
+    <p>Нажимай на кнопку 🔊, чтобы послушать каждую строчку на английском языке и прочитать перевод!</p>
+
+    <div class="story-verse">
+      <div>
+        <strong>📖 Страница 68 (English)</strong><br><br>
+        <strong>Narrator:</strong><br>
+        Now William and Rose are playing, you see.<br>
+        But here comes Mummy:<br>
+        "It's time for tea!"<br><br>
+        <strong>Mummy:</strong><br>
+        Time for tea! Time for tea!<br>
+        Come on! Come on!<br>
+        Put your toys on the shelf<br>
+        And run, run, run!<br><br>
+        <button class="btn btn-story" onclick="speakEn('Now William and Rose are playing, you see. But here comes Mummy: It is time for tea! Time for tea! Come on! Put your toys on the shelf and run, run, run!')">🔊 Слушать стр. 68</button>
+      </div>
+      <div>
+        <strong>🇷🇺 Перевод (Страница 68)</strong><br><br>
+        <strong>Рассказчик:</strong><br>
+        Сейчас Уильям и Роуз играют, как видишь.<br>
+        Но вот приходит мама:<br>
+        «Пора пить чай!»<br><br>
+        <strong>Мама:</strong><br>
+        Время пить чай! Время пить чай!<br>
+        Давайте! Скорее!<br>
+        Уберите свои игрушки на полку<br>
+        И бегите, бегите, бегите!
+      </div>
+    </div>
+
+    <div class="story-verse">
+      <div>
+        <strong>📖 Страница 69 (English)</strong><br><br>
+        <strong>Narrator:</strong><br>
+        Oh, dear, poor Sam!<br>
+        He's not on the shelf.<br>
+        He's there by the window<br>
+        All by himself!<br>
+        It's windy today.<br>
+        Look out! Look out!<br>
+        Oh, dear, poor Sam,<br>
+        Can you hear him shout?<br><br>
+        <button class="btn btn-story" onclick="speakEn('Oh, dear, poor Sam! He is not on the shelf. He is there by the window all by himself! It is windy today. Look out! Look out! Oh, dear, poor Sam, can you hear him shout?')">🔊 Слушать стр. 69</button>
+      </div>
+      <div>
+        <strong>🇷🇺 Перевод (Страница 69)</strong><br><br>
+        <strong>Рассказчик:</strong><br>
+        Ох, боже, бедный Сэм!<br>
+        Он не на полке.<br>
+        Он там, у окна,<br>
+        Совсем один!<br>
+        Сегодня ветрено.<br>
+        Осторожно! Берегись!<br>
+        Ох, боже, бедный Сэм,<br>
+        Ты слышишь, как он кричит?
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cheat Sheet Modal (Russian Guide + Page 70 Answers) -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✕</button>
+    <h2>📖 Русская шпаргалка: Словарь и разбор стр. 70</h2>
+    <p>Нажми 🔊, чтобы прослушать любое слово или фразу из урока.</p>
+    <div id="cheatContent"></div>
+  </div>
+</div>
+
+<!-- Gift Chest Modal -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('giftModal')">✕</button>
+    <h2>🎁 Волшебный сундук наград (300+ Звёзд)</h2>
+    <p>Проходи игры, чтобы открыть все 6 сокровищ из детской комнаты Уильяма и Роуз!</p>
+    <div class="gift-grid" id="giftGrid"></div>
+  </div>
+</div>
+
+<!-- Bonus Feature: Tea Party Studio -->
+<div class="modal-backdrop" id="teaModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal('teaModal')">✕</button>
+    <h2>🫖 Бонус-студия: «Накрой стол к чаепитию!» (Time for Tea!)</h2>
+    <p>Нажимай на угощения и игрушки, чтобы поставить их на праздничный стол. Нажми на предмет на столе, чтобы услышать его название по-английски!</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+      <button class="btn btn-secondary" onclick="addTeaGoodie('🫖', 'teapot')">+ 🫖 Чайник</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('☕', 'cup of tea')">+ ☕ Чашка чая</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('🍰', 'chocolate cake')">+ 🍰 Торт</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('🧁', 'cupcake')">+ 🧁 Кекс</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('💂‍♂️', 'toy soldier Sam')">+ 💂‍♂️ Солдатик Сэм</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('🩰', 'ballerina')">+ 🩰 Балерина</button>
+      <button class="btn btn-secondary" onclick="addTeaGoodie('🧸', 'teddy bear')">+ 🧸 Мишка</button>
+      <button class="btn btn-home" onclick="clearTeaGoodies()">🗑️ Очистить</button>
+    </div>
+    <div class="tea-table-canvas" id="teaCanvas">
+      <span style="color:#6c5ce7; font-weight:800;">Стол пока пуст — добавь угощения и пригласи друзей!</span>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal">
+    <button class="close-modal no-print" onclick="closeModal('certModal')">✕</button>
+    <div id="certPrintArea">
+      <div class="cert-frame">
+        <div style="font-size:3rem;">🏅💂‍♂️🌟</div>
+        <h1 class="cert-title">Сертификат Победителя</h1>
+        <p style="font-size:1.05rem; margin:8px 0;">Настоящим подтверждается, что ученик(ца)</p>
+        <input type="text" class="cert-name-input" id="studentName" placeholder="Впиши своё имя и фамилию">
+        <p style="font-size:1.05rem; margin:8px 0;">успешно прошёл(ла) квест из <strong>10 интерактивных игр по сказке «The Toy Soldier» (Spotlight 4, стр. 68–70)</strong> и помог(ла) спасти оловянного солдатика Сэма!</p>
+        <div style="font-size:1.65rem; font-weight:900; color:#E63946; margin:12px 0;" id="certStarsText">Результат: 0 звёзд</div>
+        <div id="certRankText" style="font-weight:800; color:#2B2D42; margin-bottom:14px;">Уровень: Юный сказочник 🌱</div>
+        <div style="display:flex; justify-content:space-around; margin-top:20px; font-size:0.95rem; color:#555;">
+          <div>Дата: <span id="certDate"></span></div>
+          <div>Подпись: Главный Сказочник Spotlight ✨</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:16px;" class="no-print">
+      <button class="btn btn-cert" style="font-size:1.1rem; padding:12px 24px;" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA: SPOTLIGHT 4, MODULE 4, PP. 68-70 ====================
+const VOCAB = [
+  { en: "toy soldier", ru: "оловянный солдатик", tr: "[tɔɪ ˈsəʊldʒə]", emoji: "💂‍♂️" },
+  { en: "shelf", ru: "полка", tr: "[ʃelf]", emoji: "🪜" },
+  { en: "window", ru: "окно", tr: "[ˈwɪndəʊ]", emoji: "🪟" },
+  { en: "windy", ru: "ветрено", tr: "[ˈwɪndi]", emoji: "🌬️" },
+  { en: "Time for tea!", ru: "Пора пить чай!", tr: "[taɪm fɔː tiː]", emoji: "🫖" },
+  { en: "Put your toys on the shelf", ru: "Уберите игрушки на полку", tr: "[pʊt jɔː tɔɪz ɒn ðə ʃelf]", emoji: "🧸" },
+  { en: "All by himself", ru: "совсем один", tr: "[ɔːl baɪ hɪmˈself]", emoji: "😔" },
+  { en: "Look out!", ru: "Осторожно! Берегись!", tr: "[lʊk aʊt]", emoji: "⚠️" },
+  { en: "shout", ru: "кричать", tr: "[ʃaʊt]", emoji: "📢" },
+  { en: "tea party", ru: "чаепитие", tr: "[ˈtiː ˌpɑːti]", emoji: "🍰" },
+  { en: "ballerina", ru: "балерина", tr: "[ˌbæləˈriːnə]", emoji: "🩰" },
+  { en: "enjoys playing with", ru: "обожает играть с...", tr: "[ɪnˈdʒɔɪz ˈpleɪɪŋ wɪð]", emoji: "🎮" }
+];
+
+const GAMES_META = [
+  { id: 1, title: "📖 1. Правда или Ложь (Стр. 68–69)", desc: "Проверь, как внимательно ты прочитал(а) историю про Уильяма, Роуз и Сэма.", maxStars: 30, color: "#FF595E" },
+  { id: 2, title: "✅ 2. Выбери слово (Упр. 1, стр. 70)", desc: "Точное задание из учебника: выбери правильное слово в 4 предложениях!", maxStars: 32, color: "#1982C4" },
+  { id: 3, title: "🧸 3. Любимые игрушки (Упр. 2, стр. 70)", desc: "Во что любят играть Роуз, Уильям и ты? Тренируем likes/enjoys playing with.", maxStars: 30, color: "#8AC926" },
+  { id: 4, title: "🪜 4. Уборка на полке! (On the shelf)", desc: "Мама зовёт пить чай! Помоги убрать на полку ТОЛЬКО игрушки.", maxStars: 30, color: "#FFCA3A" },
+  { id: 5, title: "🌬️ 5. Спаси Сэма от ветра!", desc: "It's windy today! Быстро нажимай кнопку, чтобы ветер не сдул Сэма с окна!", maxStars: 35, color: "#E63946" },
+  { id: 6, title: "🚂 6. Собери строчку из сказки", desc: "Расставь перепутанные английские слова в правильном порядке.", maxStars: 35, color: "#6A4C93" },
+  { id: 7, title: "🎧 7. Кто это сказал? (Аудирование)", desc: "Послушай фразу из сказки на английском и угадай героя (Mummy / Narrator).", maxStars: 30, color: "#00BBF9" },
+  { id: 8, title: "💌 8. Приглашение на чай (Упр. 3, стр. 70)", desc: "Заполни открытку для друга «We're having a tea party today» и озвучь её!", maxStars: 35, color: "#F77F00" },
+  { id: 9, title: "🎶 9. Найди рифму из стиха", desc: "Подбери слова, которые рифмуются в сказке (see — tea, shelf — himself).", maxStars: 30, color: "#2EC4B6" },
+  { id: 10, title: "👑 10. Финальный Босс-Квиз", desc: "Главный экзамен по всем страницам 68–70 для получения Супер-Кубка!", maxStars: 40, color: "#9B5DE5" }
+];
+
+const GIFTS = [
+  { stars: 30, name: "Плюшевый Мишка (Teddy Bear)", emoji: "🧸" },
+  { stars: 80, name: "Волшебная Балерина (Ballerina)", emoji: "🩰" },
+  { stars: 140, name: "Королевский Чайник (Teapot)", emoji: "🫖" },
+  { stars: 200, name: "Медаль Смелого Сэма (Sam's Medal)", emoji: "🎖️" },
+  { stars: 260, name: "Золотой Ключ от Детской", emoji: "🗝️" },
+  { stars: 300, name: "СУПЕР-КУБОК 300+ ЗВЁЗД!", emoji: "🏆" }
+];
+
+// ==================== STATE ====================
+let totalStars = 0;
+let gameStars = {};
+let currentGameId = null;
+let qIndex = 0;
+let roundEarned = 0;
+let windTimer = null;
+let bonusClaimed = false;
+
+// ==================== WEB AUDIO MUSIC & SPEECH ====================
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+// Music box melody inspired by "March of the Toy Soldiers"
+const MELODY = [
+  523.25, 392.00, 329.63, 392.00, 523.25, 587.33, 659.25, 523.25,
+  587.33, 493.88, 392.00, 493.88, 587.33, 659.25, 698.46, 587.33
+];
+let noteStep = 0;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+function playTone(freq, duration = 0.25, type = "sine", vol = 0.08) {
+  initAudio();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playSuccessSfx() {
+  playTone(523.25, 0.12, "triangle", 0.15);
+  setTimeout(() => playTone(659.25, 0.12, "triangle", 0.15), 100);
+  setTimeout(() => playTone(783.99, 0.25, "triangle", 0.18), 200);
+}
+
+function playErrorSfx() {
+  playTone(220, 0.18, "sawtooth", 0.1);
+  setTimeout(() => playTone(185, 0.25, "sawtooth", 0.1), 150);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+  if (!musicPlaying) {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = "🎵 Музыка: ВКЛ";
+    btn.style.background = "#8AC926";
+    btn.style.color = "#1b2e00";
+    musicInterval = setInterval(() => {
+      if (musicPlaying) {
+        playTone(MELODY[noteStep % MELODY.length], 0.32, "sine", 0.06);
+        noteStep++;
+      }
+    }, 380);
+  } else {
+    musicPlaying = false;
+    clearInterval(musicInterval);
+    btn.textContent = "🎵 Музыка: ВЫКЛ";
+    btn.style.background = "#6A4C93";
+    btn.style.color = "white";
+  }
+}
+
+function speakEn(text) {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ==================== HUD & MODALS ====================
+function addStars(amount) {
+  totalStars += amount;
+  roundEarned += amount;
+  updateHUD();
+}
+
+function claimDailyBonus() {
+  if (bonusClaimed) return;
+  bonusClaimed = true;
+  addStars(20);
+  playSuccessSfx();
+  speakEn("Hurray! Twenty bonus stars!");
+  const btn = document.getElementById("bonusBtn");
+  btn.textContent = "✅ Бонус получен";
+  btn.disabled = true;
+  btn.style.opacity = "0.6";
+}
+
+function updateHUD() {
+  document.getElementById("starCounter").textContent = `⭐ ${totalStars} / 350 Звёзд`;
+  document.getElementById("gameScoreBadge").textContent = `+${roundEarned} ⭐`;
+  document.getElementById("certStarsText").textContent = `Результат: ${totalStars} звёзд`;
+  let rank = "Уровень: Юный сказочник 🌱";
+  if (totalStars >= 300) rank = "Уровень: ГРАНД-МАСТЕР И СПАСИТЕЛЬ СЭМА (300+ ЗВЁЗД!) 👑🏆";
+  else if (totalStars >= 200) rank = "Уровень: Хранитель Оловянного Солдатика 🚀";
+  else if (totalStars >= 100) rank = "Уровень: Лучший друг Уильяма и Роуз ⭐";
+  document.getElementById("certRankText").textContent = rank;
+  renderGifts();
+}
+
+function renderGamesMenu() {
+  const grid = document.getElementById("gamesGrid");
+  grid.innerHTML = "";
+  GAMES_META.forEach(g => {
+    const earned = gameStars[g.id] || 0;
+    const card = document.createElement("div");
+    card.className = "game-card";
+    card.style.borderTopColor = g.color;
+    card.innerHTML = `
+      <div>
+        <div class="game-meta">
+          <span class="tag-num">Игра #${g.id}</span>
+          <span class="tag-stars">⭐ ${earned} / ${g.maxStars}</span>
+        </div>
+        <h3>${g.title}</h3>
+        <p>${g.desc}</p>
+      </div>
+      <button class="btn" style="background:${g.color}; width:100%;" onclick="startGame(${g.id})">▶ Играть</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderCheatSheet() {
+  let html = `<h3>1. Словарь сказки «The Toy Soldier» (стр. 68–70)</h3>
+    <table class="cheat-table">
+      <thead><tr><th>Значок</th><th>Английское слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th>Озвучка</th></tr></thead>
+      <tbody>`;
+  VOCAB.forEach(w => {
+    html += `<tr>
+      <td style="font-size:1.4rem; text-align:center;">${w.emoji}</td>
+      <td><strong>${w.en}</strong></td>
+      <td>${w.tr}</td>
+      <td>${w.ru}</td>
+      <td><button class="btn" style="padding:5px 10px; background:#1982C4;" onclick="speakEn('${w.en.replace(/'/g, "\'")}')">🔊</button></td>
+    </tr>`;
+  });
+  html += `</tbody></table>
+    <h3 style="margin-top:20px;">2. Готовый разбор упражнений со страницы 70</h3>
+    <div style="background:#E8F8F5; padding:14px; border-radius:14px; margin-bottom:12px; border-left:5px solid #2EC4B6;">
+      <strong>Упражнение 1. Прочитай и выбери правильное слово:</strong>
+      <ol style="margin:8px 0 0; padding-left:20px;">
+        <li>William and Rose are <strong>playing</strong>. (Уильям и Роуз играют.)</li>
+        <li>Put your <strong>toys</strong> on the shelf. (Уберите ваши игрушки на полку.)</li>
+        <li>Sam is by the <strong>window</strong>. (Сэм находится у окна.)</li>
+        <li>It's <strong>windy</strong> today. (Сегодня ветрено.)</li>
+      </ol>
+    </div>
+    <div style="background:#FFF3CD; padding:14px; border-radius:14px; margin-bottom:12px; border-left:5px solid #FFCA3A;">
+      <strong>Упражнение 2. Скажи, в какие игрушки любят играть дети (и ты):</strong>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li>Rose likes playing with her <strong>doll / ballerina</strong>. (Роуз любит играть со своей куклой / балериной.)</li>
+        <li>William enjoys playing with his <strong>toy soldier / teddy bear</strong>. (Уильям обожает играть со своим оловянным солдатиком / мишкой.)</li>
+        <li>I like / enjoy playing with my <strong>car / ball / robot</strong>. (Я люблю играть со своей машинкой / мячом / роботом.)</li>
+      </ul>
+    </div>
+    <div style="background:#F3E5F5; padding:14px; border-radius:14px; border-left:5px solid #9B5DE5;">
+      <strong>Упражнение 3. Пригласи своего друга на чаепитие:</strong>
+      <p style="margin:8px 0 0;"><em>Dear <strong>Sam</strong>,<br>We're having a tea party today.<br>Can you come?<br>Love,<br><strong>Rose</strong></em></p>
+    </div>`;
+  document.getElementById("cheatContent").innerHTML = html;
+}
+
+function renderGifts() {
+  const grid = document.getElementById("giftGrid");
+  grid.innerHTML = "";
+  GIFTS.forEach(g => {
+    const unlocked = totalStars >= g.stars;
+    const div = document.createElement("div");
+    div.className = "gift-item" + (unlocked ? " unlocked" : "");
+    div.innerHTML = `
+      <div class="gift-emoji">${unlocked ? g.emoji : "🔒"}</div>
+      <div style="font-weight:800; margin:6px 0;">${unlocked ? g.name : "Закрыто"}</div>
+      <div style="font-size:0.85rem; color:#D97706; font-weight:700;">Нужно: ${g.stars} ⭐</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function addTeaGoodie(emoji, enName) {
+  const canvas = document.getElementById("teaCanvas");
+  if (canvas.querySelector("span")) canvas.innerHTML = "";
+  const token = document.createElement("div");
+  token.className = "tea-token";
+  token.innerHTML = `${emoji}<div style="font-size:0.8rem; font-weight:800; color:#2B2D42;">${enName}</div>`;
+  token.onclick = () => speakEn(enName);
+  canvas.appendChild(token);
+  speakEn(enName);
+}
+
+function clearTeaGoodies() {
+  document.getElementById("teaCanvas").innerHTML = `<span style="color:#6c5ce7; font-weight:800;">Стол пока пуст — добавь угощения и пригласи друзей!</span>`;
+}
+
+function openModal(id) {
+  if (id === "cheatModal") renderCheatSheet();
+  if (id === "giftModal") renderGifts();
+  document.getElementById(id).classList.add("open");
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+// ==================== 10 GAMES ENGINE ====================
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function backToMenu() {
+  clearInterval(windTimer);
+  currentGameId = null;
+  document.getElementById("gameView").classList.remove("active");
+  document.getElementById("menuView").style.display = "block";
+  renderGamesMenu();
+}
+
+function startGame(id) {
+  clearInterval(windTimer);
+  currentGameId = id;
+  qIndex = 0;
+  roundEarned = 0;
+  const meta = GAMES_META.find(g => g.id === id);
+  document.getElementById("menuView").style.display = "none";
+  document.getElementById("gameView").classList.add("active");
+  document.getElementById("activeGameTitle").textContent = meta.title;
+  document.getElementById("activeGameDesc").textContent = meta.desc;
+  updateHUD();
+  renderStep();
+}
+
+function finishGame() {
+  clearInterval(windTimer);
+  const meta = GAMES_META.find(g => g.id === currentGameId);
+  gameStars[currentGameId] = Math.max(gameStars[currentGameId] || 0, roundEarned);
+  playSuccessSfx();
+  document.getElementById("gameStage").innerHTML = `
+    <div class="question-box" style="background:#FFF3CD; border-color:#FFCA3A;">
+      <div style="font-size:3.5rem;">🎉💂‍♂️🏆</div>
+      <h2>Задание выполнено!</h2>
+      <p style="font-size:1.2rem;">Ты заработал(а) <strong>+${roundEarned} ⭐</strong> в игре «${meta.title}»!</p>
+      <p>Всего в копилке: <strong>${totalStars} ⭐</strong> (Для Супер-Сертификата нужно 300+ ⭐)</p>
+      <button class="btn btn-cert" style="font-size:1.1rem; margin:8px;" onclick="backToMenu()">⬅ Выбрать следующую игру</button>
+      <button class="btn btn-secondary" style="font-size:1.1rem; margin:8px; background:#1982C4;" onclick="startGame(${currentGameId})">🔄 Сыграть ещё раз</button>
+    </div>
+  `;
+}
+
+function renderStep() {
+  const stage = document.getElementById("gameStage");
+
+  // Quiz-based games (1, 2, 3, 9, 10)
+  const QUIZ_BANK = {
+    1: [
+      { q: "William and Rose are playing in their room.", opts: ["✅ True (Правда)", "❌ False (Ложь)"], ans: 0, pts: 7 },
+      { q: "Mummy says: 'It's time for bed!'", opts: ["✅ True (Правда)", "❌ False (Ложь)"], ans: 1, pts: 7 },
+      { q: "Sam is on the shelf with the other toys.", opts: ["✅ True (Правда)", "❌ False (Ложь)"], ans: 1, pts: 8 },
+      { q: "Sam is by the window all by himself.", opts: ["✅ True (Правда)", "❌ False (Ложь)"], ans: 0, pts: 8 }
+    ],
+    2: [
+      { q: "1. William and Rose are ______.", opts: ["dancing", "playing"], ans: 1, pts: 8 },
+      { q: "2. Put your ______ on the shelf.", opts: ["radio", "toys"], ans: 1, pts: 8 },
+      { q: "3. Sam is by the ______.", opts: ["window", "shelf"], ans: 0, pts: 8 },
+      { q: "4. It's ______ today.", opts: ["sunny", "windy"], ans: 1, pts: 8 }
+    ],
+    3: [
+      { q: "Rose likes playing with her ______.", opts: ["ballerina / doll", "toy car", "robot"], ans: 0, pts: 10 },
+      { q: "William enjoys playing with his ______.", opts: ["toy soldier", "tea set", "kite"], ans: 0, pts: 10 },
+      { q: "Как сказать: «Я люблю играть со своим плюшевым мишкой»?", opts: ["I enjoy playing with my teddy bear.", "I am on the shelf."], ans: 0, pts: 10 }
+    ],
+    9: [
+      { q: "Какое слово рифмуется с 'see' на стр. 68?", opts: ["tea", "shelf", "window"], ans: 0, pts: 10 },
+      { q: "Какое слово рифмуется с 'shelf' на стр. 69?", opts: ["himself", "windy", "today"], ans: 0, pts: 10 },
+      { q: "Какое слово рифмуется с 'Look out!' на стр. 69?", opts: ["shout", "run", "poor"], ans: 0, pts: 10 }
+    ],
+    10: [
+      { q: "Кто говорит: 'Put your toys on the shelf'?", opts: ["Mummy (Мама)", "Sam (Солдатик)", "Rose (Роуз)"], ans: 0, pts: 10 },
+      { q: "Где остался бедный солдатик Сэм?", opts: ["By the window (У окна)", "On the shelf (На полке)", "Under the bed (Под кроватью)"], ans: 0, pts: 10 },
+      { q: "Как переводится фраза 'All by himself'?", opts: ["Совсем один", "Вместе с друзьями", "Пора пить чай"], ans: 0, pts: 10 },
+      { q: "Что означает приглашение 'We're having a tea party today'?", opts: ["У нас сегодня чаепитие", "Мы убираем игрушки", "Сегодня ветреная погода"], ans: 0, pts: 10 }
+    ]
+  };
+
+  if (QUIZ_BANK[currentGameId]) {
+    const list = QUIZ_BANK[currentGameId];
+    if (qIndex >= list.length) { finishGame(); return; }
+    const item = list[qIndex];
+    document.getElementById("gameProgressBadge").textContent = `Вопрос ${qIndex + 1} / ${list.length}`;
+    stage.innerHTML = `
+      <div class="question-box">
+        <div class="big-prompt">${item.q}</div>
+        <button class="btn btn-secondary" style="background:#1982C4;" onclick="speakEn('${item.q.replace(/'/g, "\'").replace(/_/g, "blank")}')">🔊 Прослушать</button>
+        <div class="options-grid">
+          ${item.opts.map((o, i) => `<button class="opt-btn" onclick="checkQuiz(this, ${i === item.ans}, ${item.pts}, '${o.replace(/'/g, "\'")}')">${o}</button>`).join("")}
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Game 4: Put your toys on the shelf!
+  if (currentGameId === 4) {
+    const items = [
+      { name: "💂‍♂️ Toy soldier", toy: true },
+      { name: "🩰 Ballerina", toy: true },
+      { name: "🧸 Teddy bear", toy: true },
+      { name: "🫖 Hot teapot", toy: false },
+      { name: "🚗 Toy car", toy: true },
+      { name: "🍰 Big cake", toy: false }
+    ];
+    let left = 4;
+    document.getElementById("gameProgressBadge").textContent = `Игрушек осталось: ${left}`;
+    stage.innerHTML = `
+      <div class="question-box">
+        <div class="big-prompt">Mummy: "Put your toys on the shelf!"</div>
+        <p>Нажимай ТОЛЬКО на игрушки, чтобы убрать их на полку (чайник и торт трогать нельзя!):</p>
+        <div class="options-grid">
+          ${items.map((it, idx) => `<button class="opt-btn" id="shelfBtn_${idx}" onclick="pickShelf(${idx}, ${it.toy}, '${it.name}')">${it.name}</button>`).join("")}
+        </div>
+      </div>`;
+    window.pickShelf = (idx, isToy, label) => {
+      const btn = document.getElementById("shelfBtn_" + idx);
+      if (isToy) {
+        btn.classList.add("correct");
+        btn.disabled = true;
+        btn.textContent = "✅ На полке: " + label;
+        playSuccessSfx();
+        speakEn("Put the " + label.split(" ").slice(1).join(" ") + " on the shelf");
+        addStars(7);
+        left--;
+        document.getElementById("gameProgressBadge").textContent = `Игрушек осталось: ${left}`;
+        if (left === 0) { addStars(2); setTimeout(finishGame, 700); }
+      } else {
+        btn.classList.add("wrong");
+        playErrorSfx();
+        setTimeout(() => btn.classList.remove("wrong"), 500);
+      }
+    };
+    return;
+  }
+
+  // Game 5: Save Sam from the Wind!
+  if (currentGameId === 5) {
+    let power = 40;
+    document.getElementById("gameProgressBadge").textContent = "Удержи Сэма у окна!";
+    stage.innerHTML = `
+      <div class="question-box" style="border-color:#E63946;">
+        <div class="big-prompt">🌬️ It's windy today! Look out, poor Sam!</div>
+        <p>Ветер дует в открытое окно! Быстро нажимай кнопку, чтобы удержать оловянного солдатика Сэма!</p>
+        <div style="font-size:4rem; margin:10px 0;">💂‍♂️💨🪟</div>
+        <div class="wind-bar-wrap"><div class="wind-bar-fill" id="windFill"></div></div>
+        <button class="btn btn-story" style="font-size:1.3rem; padding:16px 32px;" onclick="pushWind()">🛡️ Удержать Сэма! (Жми быстрее!)</button>
+      </div>`;
+    windTimer = setInterval(() => {
+      power -= 4;
+      if (power < 5) power = 5;
+      const bar = document.getElementById("windFill");
+      if (bar) bar.style.width = power + "%";
+      else clearInterval(windTimer);
+    }, 150);
+    window.pushWind = () => {
+      power += 11;
+      playTone(350 + power * 4, 0.08, "sine", 0.09);
+      if (power >= 100) {
+        clearInterval(windTimer);
+        addStars(35);
+        speakEn("Hurray! Sam is safe!");
+        finishGame();
+      } else {
+        document.getElementById("windFill").style.width = power + "%";
+      }
+    };
+    return;
+  }
+
+  // Game 6: Sentence Scramble
+  if (currentGameId === 6) {
+    const lines = [
+      { en: "It's time for tea!", ru: "Пора пить чай!" },
+      { en: "Put your toys on the shelf", ru: "Уберите игрушки на полку" },
+      { en: "He's there by the window", ru: "Он там у окна" },
+      { en: "It's windy today", ru: "Сегодня ветрено" }
+    ];
+    if (qIndex >= lines.length) { finishGame(); return; }
+    document.getElementById("gameProgressBadge").textContent = `Строчка ${qIndex + 1} / ${lines.length}`;
+    const cur = lines[qIndex];
+    const parts = shuffle(cur.en.split(" "));
+    window.builtWords = [];
+    window.targetLine = cur.en;
+    stage.innerHTML = `
+      <div class="question-box">
+        <div class="big-prompt">🚂 Собери строчку: «${cur.ru}»</div>
+        <div class="answer-slots" id="lineSlots"></div>
+        <div class="word-bank">
+          ${parts.map((w, idx) => `<div class="tile" id="wtile_${idx}" onclick="pickLineWord(${idx}, '${w.replace(/'/g, "\'")}')">${w}</div>`).join("")}
+        </div>
+        <button class="btn btn-home" onclick="renderStep()">🔄 Сбросить слова</button>
+      </div>`;
+    window.pickLineWord = (idx, w) => {
+      document.getElementById("wtile_" + idx).classList.add("used");
+      window.builtWords.push(w);
+      speakEn(w);
+      document.getElementById("lineSlots").innerHTML = window.builtWords.map(x => `<div class="tile" style="background:#8AC926; color:white;">${x}</div>`).join("");
+      const targetArr = window.targetLine.split(" ");
+      if (window.builtWords.length === targetArr.length) {
+        if (window.builtWords.join(" ") === window.targetLine) {
+          playSuccessSfx();
+          speakEn(window.targetLine);
+          addStars(9);
+          setTimeout(() => { qIndex++; renderStep(); }, 900);
+        } else {
+          playErrorSfx();
+          setTimeout(() => renderStep(), 750);
+        }
+      }
+    };
+    return;
+  }
+
+  // Game 7: Who said it? (Listening)
+  if (currentGameId === 7) {
+    const audioLines = [
+      { text: "Time for tea! Come on! Put your toys on the shelf!", ans: 0 },
+      { text: "Oh, dear, poor Sam! He is not on the shelf.", ans: 1 },
+      { text: "It is windy today. Look out! Can you hear him shout?", ans: 1 }
+    ];
+    if (qIndex >= audioLines.length) { finishGame(); return; }
+    const item = audioLines[qIndex];
+    document.getElementById("gameProgressBadge").textContent = `Фраза ${qIndex + 1} / ${audioLines.length}`;
+    speakEn(item.text);
+    stage.innerHTML = `
+      <div class="question-box">
+        <div class="big-prompt">🎧 Послушай фразу и угадай, кто это говорит:</div>
+        <button class="btn btn-story" style="font-size:1.3rem; padding:12px 26px;" onclick="speakEn('${item.text}')">🔊 Послушать ещё раз</button>
+        <div class="options-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, ${0 === item.ans}, 10, 'Mummy')">👩 Mummy (Мама)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, ${1 === item.ans}, 10, 'Narrator')">📖 Narrator (Рассказчик)</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // Game 8: Tea Party Invitation (Ex. 3, p. 70)
+  if (currentGameId === 8) {
+    document.getElementById("gameProgressBadge").textContent = "Упр. 3, стр. 70";
+    stage.innerHTML = `
+      <div class="question-box">
+        <div class="big-prompt">💌 Пригласи друга на чаепитие!</div>
+        <p>Впиши имя друга (например, <em>Sam</em>) и своё имя (например, <em>Rose</em>), а затем нажми кнопку отправки:</p>
+        <div class="tea-card-box">
+          Dear <input type="text" class="tea-input" id="invFriend" placeholder="Sam">,<br>
+          We're having a <strong>tea party</strong> today.<br>
+          Can you come?<br>
+          Love,<br>
+          <input type="text" class="tea-input" id="invMe" placeholder="Rose">
+        </div>
+        <button class="btn btn-tea" style="font-size:1.2rem; padding:14px 28px;" onclick="sendInvite()">📨 Отправить и озвучить открытку!</button>
+      </div>`;
+    window.sendInvite = () => {
+      const friend = document.getElementById("invFriend").value.trim() || "Sam";
+      const me = document.getElementById("invMe").value.trim() || "Rose";
+      speakEn(`Dear ${friend}, We're having a tea party today. Can you come? Love, ${me}`);
+      addStars(35);
+      setTimeout(finishGame, 1800);
+    };
+    return;
+  }
+}
+
+function checkQuiz(btn, isCorrect, pts, sayText) {
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  if (isCorrect) {
+    btn.classList.add("correct");
+    playSuccessSfx();
+    addStars(pts);
+  } else {
+    btn.classList.add("wrong");
+    playErrorSfx();
+  }
+  setTimeout(() => {
+    qIndex++;
+    renderStep();
+  }, 850);
+}
+
+// Init
+document.getElementById("certDate").textContent = new Date().toLocaleDateString("ru-RU");
+renderGamesMenu();
+updateHUD();
+</script>
+</body>
+</html>
